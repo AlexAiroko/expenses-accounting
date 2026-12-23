@@ -27,6 +27,6 @@ export const AddButton = styled.button`
     font-weight: 600;
 
     &:hover {
-    background: #2563d9;
+        background: #2563d9;
     }
 `;

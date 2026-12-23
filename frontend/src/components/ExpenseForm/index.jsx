@@ -16,7 +16,12 @@ export const ExpenseForm = ({ onClose }) => {
     const [amount, setAmount] = useState('');
     const [description, setDescription] = useState('');
 
-    const createExpense = useCreateExpense();
+    const {
+        mutate: createExpense,
+        isPending: isCreatePending,
+        isError: isCreateError,
+        error: createError,
+    } = useCreateExpense();
 
     const onSubmitClick = (event) => {
         event.preventDefault();
@@ -39,12 +44,12 @@ export const ExpenseForm = ({ onClose }) => {
             description: description.trim() || null,
         };
 
-        createExpense.mutate(expense, {
+        createExpense(expense, {
             onSuccess: () => {
                 onClose()
             },
         });
-    };
+    }
 
     return (
         <Form onSubmit={onSubmitClick}>
@@ -85,18 +90,18 @@ export const ExpenseForm = ({ onClose }) => {
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
                     placeholder="Описание"
-                    rows={3}
+                    rows="3"
                 />
             </Field>
 
-            {createExpense.isError && (
+            {isCreateError && (
                 <ErrorMessage>
-                    Не удалось сохранить расход: {createExpense.error.message}
+                    Не удалось сохранить расход: {createError.message}
                 </ErrorMessage>
             )}
 
-            <SubmitButton type="submit" disabled={createExpense.isPending}>
-                {createExpense.isPending ? 'Сохранение...' : 'Сохранить'}
+            <SubmitButton type="submit" disabled={isCreatePending}>
+                {isCreatePending ? 'Сохранение...' : 'Сохранить'}
             </SubmitButton>
         </Form>
     );

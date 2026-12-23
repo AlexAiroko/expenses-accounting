@@ -9,17 +9,22 @@ import { ErrorMessage } from '../ExpenseList/styles';
 export const Root = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const { data: expenses, isLoading, isError, error } = useExpenses();
+    const {
+        data: expenses,
+        isLoading: isExpensesLoading,
+        isError: isExpensesError,
+        error: expensesError,
+    } = useExpenses();
 
-    if (isLoading) {
+    if (isExpensesLoading) {
         return <Wrapper>Загрузка расходов...</Wrapper>;
     }
 
-    if (isError) {
+    if (isExpensesError) {
         return (
             <Wrapper>
                 <ErrorMessage>
-                    Ошибка: {error.message}
+                    Ошибка: {expensesError.message}
                 </ErrorMessage>
             </Wrapper>
         );
